@@ -1,104 +1,36 @@
-# Chương Trình Quản Lý Thư Viện
-- **Môn học**: Đồ án Tin học 
-- **Giảng viên hướng dẫn**: Lương An Vinh
-- **Sinh viên thực hiện:** 
-  - Trần Đức Minh - MSSV: DH52400646
-  - Phạm Đăng Lưu - MSSV: DH52400635
+# Quản lý thư viện (C++)
 
----
+Đồ án Tin học – HK I 2026-2027. Chương trình console quản lý sách, độc giả, mượn–trả, thống kê, gợi ý sách. Dữ liệu lưu bằng file nhị phân, không dùng CSDL.
 
-# Giới thiệu chung
-- Đồ án xây dựng phần mềm quản lý thư viện bằng ngôn ngữ "C++".
-- Chương trình ứng dụng các Cấu trúc dữ liệu và giải thuật đã học, kết hợp với một CTDL tự tìm hiểu, lưu trữ dữ liệu trực tiếp trên file (nhị phân và văn bản) mà "không sử dụng hệ quản trị CSDL".
-
----
-
-# Các chức năng chính
-- **Quản lý Sách:** Thêm/Xóa/Sửa, tìm kiếm theo ISBN, tìm kiếm theo tiền tố tên, Import/Export file.
-- **Quản lý Độc giả:** Thêm/Xóa/Sửa thông tin, quản lý theo CMND.
-- **Mượn/Trả sách:** Lập phiếu mượn, xử lý trả sách, tính tiền phạt quá hạn, kiểm tra ràng buộc.
-- **Thống kê - Báo cáo:** Thống kê lượt mượn theo tháng/thể loại, Top 10 sách/độc giả mượn nhiều nhất.
-- **Tìm kiếm nâng cao & Gợi ý:** Gợi ý sách cùng thể loại (Đồ thị), tìm kiếm sách theo tiền tố (Trie - Autocomplete).
-- **Lưu trữ:** Tự động đọc/ghi file nhị phân (.dat), xuất báo cáo (.txt), backup dữ liệu.
-
----
-
-# Cấu trúc dữ liệu áp dụng
-| STT | Cấu trúc dữ liệu / Giải thuật | Áp dụng cho chức năng |
-|:---:|:---|:---|
-| 1 | **Cây AVL** | Quản lý sách theo Mã ISBN |
-| 2 | **Cây BST** | In danh mục sách theo tên (in-order) |
-| 3 | **Hash Table** (Separate Chaining) | Quản lý độc giả theo CMND |
-| 4 | **Danh sách liên kết đơn** | Danh sách phiếu mượn |
-| 5 | **Danh sách đặc (Mảng động)** | Lịch sử giao dịch |
-| 6 | **Đồ thị (Danh sách kề)** | Gợi ý sách cùng thể loại (BFS/DFS) |
-| 7 | **CTDL tự tìm hiểu: Cây Trie** | Tìm sách theo tiền tố tên (Autocomplete) |
-| 8 | **Đọc/Ghi file nhị phân** | Lưu trữ toàn bộ dữ liệu |
-
----
-
-# Cấu trúc thư mục dự án
-
-```text
-LibraryManagement/
-│
-├── include/       # Chứa các file header (.h)
-├── src/           # Chứa các file source code (.cpp)
-├── data/          # Chứa file dữ liệu mẫu (.dat, .txt)
-├── docs/          # Chứa báo cáo, hình ảnh, sơ đồ lớp
-├── tests/         # Chứa các file test case
-├── Makefile       # Hoặc file .sln (nếu dùng Visual Studio)
-└── README.md      # File mô tả dự án (file này)
-
+## Cấu trúc
 ```
-## 📅 Checklist Tiến Độ
+include/   header (thuvien.h, Trie.h)
+src/       mã nguồn .cpp
+data/      dữ liệu (.dat nhị phân, .txt để xem)
+tests/     test: test_tuan3_7, test_tichhop, test_trie, test_sach, test_docgia, run_sach_docgia
+docs/      hướng dẫn sử dụng, bảng so sánh hiệu năng
+Makefile
+```
 
-### Tuần 1
-- [x] Repo Git
-- [x] SRS.pdf
-- [x] Cấu trúc thư mục
+## Biên dịch và chạy
+Yêu cầu: g++ hỗ trợ C++11.
+```
+make              # tạo build/quanlythuvien
+make test         # chạy unit test
+build/quanlythuvien
+```
+Chạy từ thư mục gốc dự án để chương trình tìm thấy thư mục `data/`.
 
-### Tuần 2
-- [x] Design.pdf
-- [x] Sơ đồ lớp
-- [x] Định nghĩa struct
+## Cấu trúc dữ liệu sử dụng
+| CTDL | Dùng ở đâu | Lý do | Độ phức tạp chính |
+|---|---|---|---|
+| Cây AVL | Quản lý sách theo ISBN (`Sach.cpp`, `AVL.cpp`) | Tìm/thêm/xóa luôn cân bằng | Tìm, thêm, xóa O(log n) |
+| Cây BST | In danh mục sách theo tên (`BST.cpp`) | In-order cho ra danh sách theo tên | Thêm/tìm TB O(log n), xấu nhất O(n) |
+| Bảng băm, separate chaining | Độc giả theo CMND (`hashtable.cpp`, `docgiathaotac.cpp`) | Tra cứu nhanh | Tìm TB O(1 + α) |
+| Danh sách liên kết đơn | Phiếu mượn (`PhieuMuon.cpp`) | Thêm cuối O(1), xóa theo mã | Tìm O(n) |
+| Mảng động | Lịch sử giao dịch (`giaodich.cpp`) | Truy cập theo chỉ số, nhân đôi khi đầy | Thêm cuối trung bình O(1) |
+| Đồ thị (danh sách kề) | Gợi ý sách cùng thể loại (`dothi.cpp`) | Đỉnh sách nối đỉnh thể loại; BFS/DFS | O(V + E) |
+| **Trie** (tự tìm hiểu) | Tìm sách theo tiền tố tên (`Trie.cpp`) | Tìm theo tiền tố không cần duyệt toàn bộ | Theo độ dài tiền tố + số kết quả |
+| File nhị phân | Lưu toàn bộ dữ liệu (`FileBinary.cpp`) | Ghi tạm rồi đổi tên để không hỏng file | O(N) |
 
-### Tuần 3
-- [x] AVL
-- [x] BST
-- [x] Test quản lý sách
-
-### Tuần 4
-- [x] Hash Table
-- [x] Test quản lý độc giả
-
-### Tuần 5
-- [x] LinkedList
-- [x] Dynamic Array
-- [x] File I/O
-
-### Tuần 6
-- [x] Mượn sách
-- [x] Trả sách
-- [x] Tính phạt
-
-### Tuần 7
-- [x] Graph
-- [x] BFS/DFS
-- [x] Thống kê top 10
-
-### Tuần 8
-- [x] CTDL mới
-- [x] Tích hợp
-- [x] Demo
-
-### Tuần 9
-- [ ] Unit test
-- [x] Bảng so sánh
-- [x] User manual
-
-### Tuần 10
-- [ ] Báo cáo
-- [ ] Video
-- [ ] Slide
-- [ ] Nộp + ký
+Hiệu năng đo thực tế: xem `docs/bang_so_sanh.txt`.
