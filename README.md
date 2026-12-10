@@ -78,24 +78,24 @@ LibraryManagement/
 - [x] File I/O
 
 ### Tuần 6
-- [ ] Mượn sách
-- [ ] Trả sách
-- [ ] Tính phạt
+- [x] Mượn sách
+- [x] Trả sách
+- [x] Tính phạt
 
 ### Tuần 7
-- [ ] Graph
-- [ ] BFS/DFS
-- [ ] Thống kê top 10
+- [x] Graph
+- [x] BFS/DFS
+- [x] Thống kê top 10
 
 ### Tuần 8
-- [ ] CTDL mới
-- [ ] Tích hợp
-- [ ] Demo
+- [x] CTDL mới
+- [x] Tích hợp
+- [x] Demo
 
 ### Tuần 9
 - [ ] Unit test
-- [ ] Bảng so sánh
-- [ ] User manual
+- [x] Bảng so sánh
+- [x] User manual
 
 ### Tuần 10
 - [ ] Báo cáo
